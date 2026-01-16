@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Search results for "{{ query }}"</h2>
+
+{% if results %}
+    <ul class="list-group">
+        {% for tweet in results %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                <strong>{{ tweet.user.username }}:</strong> {{ tweet.text }} 
+                </div>
+                
+                <a class="btn btn-success btn-sm align-items-right" href="{% url 'tweet_list'%}">See more</a>
+                </li>    
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No results found.</p>
+{% endif %}
+{% endblock %}

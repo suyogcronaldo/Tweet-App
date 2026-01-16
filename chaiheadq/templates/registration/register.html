@@ -1,0 +1,21 @@
+
+{% extends "layout.html" %}
+
+
+{% block content %}
+
+<div class="d-flex align-items-center mb-3">
+    <a href="{% url 'login'%}" class="me-5"><-Go back</a>
+    <h2 class="text-center mb-0">Registeration Form</h2>
+</div>
+
+
+<form method="post" class="border p-5 ms-5 " style="width: 600px;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary">Register</button>
+
+
+</form>
+
+{% endblock %}
